@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: telegram-bot
+    env: docker
+    docker:
+      dockerfile: Dockerfile
+    envVars:
+      - key: BOT_TOKEN
+        value: 8327595453:AAEhtWxGI8-jZff3A5uWENSr6Xb9SAc2LVE
+      - key: CHANNEL_ID
+        value: -1002734198370
+      - key: CHANNEL_LINK
+        value: https://t.me/+6jJq_C_dzExiNDg1
+      - key: SIGMA_KEY
+        value: 15DxKINGOFNOBITGxysc9dlv
+      - key: MOD_LINK
+        value: https://t.me/c/2734198370/37
+      - key: WEBHOOK_URL
+        fromService:
+          type: web
+          name: telegram-bot
+          property: url

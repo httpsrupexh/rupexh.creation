@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    ports:
+      - "80:80"
+    environment:
+      - BOT_TOKEN=8327595453:AAEhtWxGI8-jZff3A5uWENSr6Xb9SAc2LVE
+      - CHANNEL_ID=-1002734198370
+      - CHANNEL_LINK=https://t.me/+6jJq_C_dzExiNDg1
+      - SIGMA_KEY=15DxKINGOFNOBITGxysc9dlv
+      - MOD_LINK=https://t.me/c/2734198370/37
+      - WEBHOOK_URL=${WEBHOOK_URL}
+    volumes:
+      - ./users.json:/var/www/html/users.json
+      - ./error.log:/var/www/html/error.log
